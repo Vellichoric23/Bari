@@ -5621,7 +5621,7 @@ function syncReminders(force){
   if(!window.sbClient||notifState()!=="granted"||!store||!store.saveDoc) return;
   clearTimeout(syncReminders.t);
   syncReminders.t=setTimeout(()=>{
-    for(const k of [todayKey(),addDays(todayKey(),1)]){
+    for(let i=0;i<7;i++){ const k=addDays(todayKey(),i); // a week ahead: reminders keep coming even if the app isn't opened for a few days
       const items=buildReminders(k), sig=JSON.stringify(items);
       if(!force&&remindLast[k]===sig) continue;
       remindLast[k]=sig; store.saveDoc("remind",k,{date:k,items,updated:new Date().toISOString()}).catch?.(()=>{});
